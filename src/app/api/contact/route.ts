@@ -17,7 +17,7 @@
 
 const TEST_SENDER = "Use Case Factory <onboarding@resend.dev>";
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const LIMITS = { name: 120, email: 200, company: 160, siem: 60, message: 4000 };
+const LIMITS = { name: 120, email: 200, company: 160, siem: 60, structure: 60, team: 60, message: 4000 };
 
 function clean(value: unknown, max: number) {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
@@ -40,6 +40,8 @@ export async function POST(request: Request) {
   const email = clean(body.email, LIMITS.email);
   const company = clean(body.company, LIMITS.company);
   const siem = clean(body.siem, LIMITS.siem);
+  const structure = clean(body.structure, LIMITS.structure);
+  const team = clean(body.team, LIMITS.team);
   const message = clean(body.message, LIMITS.message);
 
   if (!name || !company || !EMAIL.test(email)) {
@@ -63,12 +65,14 @@ export async function POST(request: Request) {
       from,
       to: [to],
       reply_to: email,
-      subject: `Demande de catalogue : ${company} (${siem || "SIEM non précisé"})`,
+      subject: `Demande de pilote : ${company} (${structure || "type non précisé"}, ${siem || "SIEM non précisé"})`,
       text: [
         `Nom : ${name}`,
         `E-mail : ${email}`,
         `Société : ${company}`,
         `SIEM : ${siem || "non précisé"}`,
+        `Structure : ${structure || "non précisée"}`,
+        `Équipe : ${team || "non précisée"}`,
         "",
         message || "(pas de message)",
       ].join("\n"),
