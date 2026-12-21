@@ -1,27 +1,23 @@
-# Produit : contexte
+# Use Case Factory : contexte produit
 
 > Lu par la skill Impeccable avant tout travail de design. À corriger dès qu'un point n'est plus vrai.
 
 ## Ce que c'est
-Un outil de qualification des alertes SOC, installé chez le client et relié à son SIEM, son ticketing, son annuaire (AD) et sa CMDB, pour disposer du contexte métier.
-Pour chaque alerte : verdict proposé, commentaire de clôture prêt à copier-coller, et pour un faux positif récurrent, l'entrée de whitelist à ajouter. L'analyste valide toujours.
-
-## Engagements mis en avant
-- Produit français.
-- LLM local : le modèle tourne chez le client.
-- Aucun log et aucune information ne sort du SI du client.
+Un catalogue de use cases de détection cyber vendus en packs prêts à l'emploi, pour des entreprises qui n'ont pas d'équipe de detection engineering.
 
 ## Pour qui
-SOC internes en sous-effectif face au flux d'alertes, et MSSP.
+RSSI, responsables SOC et analystes d'entreprises équipées d'un SIEM. Ils évaluent un fournisseur depuis leur bureau, en journée, et veulent voir le contenu réel avant de parler à quelqu'un.
 
-## Modèle commercial
-- Accès annuel (licence et support), alertes illimitées.
-- Prix selon la taille de l'équipe (nombre d'analystes) ; MSSP : une licence par client géré.
-- Pilote (déduit de la 1re année) et mise en service facturés à part.
-- Montants non publiés sur le site.
+## L'offre
+- Packs par périmètre technique (Active Directory, Windows, Microsoft 365, réseau, Linux).
+- Multi-SIEM : Splunk, Microsoft Sentinel, Elastic Security, IBM QRadar, plus Sigma comme format pivot.
+- Chaque use case contient six pièces : règle, mapping ATT&CK, sources requises, guide de tuning, test, runbook.
+
+## Ce que le site doit obtenir
+Une demande de catalogue par le formulaire de contact. Version 1 : une landing et un contact, rien d'autre.
 
 ## Règles de contenu
-- Exemple de verdict entièrement fictif ; aucune donnée issue d'un environnement client.
-- Pas de témoignage, de logo client ni de chiffre inventé.
-- Nom « Use Case Factory » provisoire.
-- Langue : français ; commentaires de clôture d'exemple en anglais.
+- Aucune règle, aucun nom, aucun détail issu d'un environnement client.
+- Pas de témoignage, de logo client ni de chiffre inventé. Une preuve absente reste absente.
+- Les noms de packs, les formats de livraison et les réponses de la FAQ sont des propositions à valider.
+- Langue : français. Les noms de techniques ATT&CK peuvent rester en anglais.

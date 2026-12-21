@@ -1,7 +1,7 @@
 import { Contact, Footer } from "@/components/site/closing";
 import { Faq } from "@/components/site/faq";
 import { Header } from "@/components/site/header";
-import { Anatomy, Audiences, Hero, Maker, Pricing, Problem, Process, Sovereignty } from "@/components/site/sections";
+import { Anatomy, Hero, Maker, Packs, Problem, Process, Siem } from "@/components/site/sections";
 
 export default function Home() {
   return (
@@ -17,10 +17,9 @@ export default function Home() {
         <Hero />
         <Problem />
         <Anatomy />
-        <Sovereignty />
-        <Audiences />
+        <Siem />
         <Process />
-        <Pricing />
+        <Packs />
         <Maker />
         <Faq />
         <Contact />

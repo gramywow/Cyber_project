@@ -83,29 +83,21 @@ export function ContactForm() {
     );
   }
 
-  function select(name: string, label: string, options: readonly string[]) {
-    return (
-      <div>
-        <label htmlFor={`champ-${name}`} className="block text-[0.9375rem] font-semibold">
-          {label}
-        </label>
-        <select id={`champ-${name}`} name={name} className="field mt-1.5 cursor-pointer" defaultValue={options[0]}>
-          {options.map((option) => (
-            <option key={option}>{option}</option>
-          ))}
-        </select>
-      </div>
-    );
-  }
-
   return (
     <form onSubmit={onSubmit} noValidate className="grid gap-5 sm:grid-cols-2">
       {field("name", labels.name, "text", "name")}
       {field("email", labels.email, "email", "email")}
       {field("company", labels.company, "text", "organization")}
-      {select("siem", labels.siem, contact.siemOptions)}
-      {select("structure", labels.structure, contact.structureOptions)}
-      {select("team", labels.team, contact.teamOptions)}
+      <div>
+        <label htmlFor="champ-siem" className="block text-[0.9375rem] font-semibold">
+          {labels.siem}
+        </label>
+        <select id="champ-siem" name="siem" className="field mt-1.5 cursor-pointer" defaultValue={contact.siemOptions[0]}>
+          {contact.siemOptions.map((option) => (
+            <option key={option}>{option}</option>
+          ))}
+        </select>
+      </div>
       <div className="sm:col-span-2">
         <label htmlFor="champ-message" className="flex items-baseline justify-between text-[0.9375rem] font-semibold">
           {labels.message}
